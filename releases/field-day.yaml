@@ -1,0 +1,137 @@
+id: field-day
+title: Field Day
+artist_id: thamall-shinagawa
+release_type: album
+release_date: null
+status: planned
+
+genres:
+  - Mallsoft
+
+label: カゼックスレコード
+
+identifiers:
+  upc_ean: null
+  catalog_number: null
+  amazon_asin: null
+
+copyright:
+  c_line: null
+  p_line: null
+
+lyrics:
+  has_lyrics: null
+  language: null
+  index_path: null
+
+cover:
+  github_path: null
+  web_url: null
+  drive_url: null
+
+links:
+  spotify: null
+  apple_music: null
+  youtube: null
+  smartlink: null
+  amazon_music: null
+
+generation:
+  provider: suno
+  source_playlist_url: null
+
+tracks:
+  - title: "Field Day"
+    isrc: null
+    duration_seconds: null
+  - title: "90% Cotton"
+    isrc: null
+    duration_seconds: null
+  - title: "Both Sides"
+    isrc: null
+    duration_seconds: null
+  - title: "Not to Scale"
+    isrc: null
+    duration_seconds: null
+  - title: "long sleeve"
+    isrc: null
+    duration_seconds: null
+  - title: "Good Reception"
+    isrc: null
+    duration_seconds: null
+  - title: "Same as Last Year"
+    isrc: null
+    duration_seconds: null
+  - title: "2L"
+    isrc: null
+    duration_seconds: null
+  - title: "As Seen on TV"
+    isrc: null
+    duration_seconds: null
+  - title: "One of Those Songs"
+    isrc: null
+    duration_seconds: null
+  - title: "For All Ages"
+    isrc: null
+    duration_seconds: null
+  - title: "Normal Volume"
+    isrc: null
+    duration_seconds: null
+  - title: "Living Things"
+    isrc: null
+    duration_seconds: null
+  - title: "For the Time Being"
+    isrc: null
+    duration_seconds: null
+  - title: "Nothing to Report"
+    isrc: null
+    duration_seconds: null
+
+credits: {}
+
+description:
+  short: >
+    運動会の木陰で、割れたスピーカーから遠く聞こえる少し流行遅れのJ-POPに着想を得た、
+    ThaMall品川のセカンドアルバム。
+  long: >
+    子供たちの歓声、父兄の雑談、足元のコオロギ。
+    賑やかな音楽と、木のようにじっとしている聴き手との距離を、
+    mallsoftの視点から捉える。
+
+promotion:
+  priority_pitch:
+    status: draft
+    selected_track: null
+    release_summary: null
+    spotify_artist: null
+    marketing_elements: []
+    past_awards_milestones: null
+    upcoming_tour_dates: null
+    social:
+      facebook: null
+      instagram: null
+      x: null
+      tiktok: null
+    attachments:
+      image_url: null
+      epk_url: null
+
+assets:
+  github_asset_dir: assets/releases/field-day/
+  drive_folder_url: null
+  cover_drive_folder_url: null
+  visuals_drive_folder_url: null
+  other_assets_drive_folder_url: null
+
+website:
+  publish: false
+  publish_at: null
+  featured: false
+
+notes_public: |
+  2026-11-07の制作会話で運動会を題材とするセカンドアルバムの構想が生まれた。
+  同日の制作で使用されたスタイルプロンプト:
+  Japanese experimental electronica, ambient dream pop, 86 BPM, lo-fi swing groove, prepared piano stabs, glockenspiel motifs, brushed snare snaps, muted kick pulse, sidechained drones, granular field recordings, cracked speaker playback, tape saturation, plate reverb, 2025s drum machine, cassette haze, bittersweet nostalgia, dry irony, drained euphoria
+  2026-11-30に本人がアルバム名「Field Day」と全15曲の曲名・曲順を承認。
+  曲名は情景を直接説明するのではなく、日常の表示や言葉の断片を採取する方向で決定。
+  作品説明は制作会話に基づく要約。個別音源と曲名の対応、曲別プロンプト、尺、歌詞・インスト設定、配信情報、ジャケット、クレジットは未確認。
