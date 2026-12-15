@@ -80,4 +80,5 @@ website:
   featured: false
 
 notes_public: >-
-  シングルとしてリリース予定。歌詞の正本はミュージックビデオ採用版。
+  シングルとしてリリース予定。ミュージックビデオ採用版の歌詞本文は
+  releases/naminami-naranu.lyrics.txt に収録。配信ISRC確認後に歌詞索引へ紐づける。
