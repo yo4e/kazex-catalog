@@ -1,0 +1,83 @@
+id: naminami-naranu
+title: なみなみならぬ
+artist_id: gramarasfan
+release_type: single
+release_date: null
+status: planned
+
+genres: []
+
+label: カゼックスレコード
+
+identifiers:
+  upc_ean: null
+  catalog_number: null
+  amazon_asin: null
+
+copyright:
+  c_line: null
+  p_line: null
+
+lyrics:
+  has_lyrics: true
+  language: Japanese
+  index_path: null
+
+cover:
+  github_path: null
+  web_url: null
+  drive_url: null
+
+links:
+  spotify: null
+  apple_music: null
+  youtube: null
+  smartlink: null
+  amazon_music: null
+
+generation:
+  provider: null
+  source_playlist_url: null
+
+tracks:
+  - title: なみなみならぬ
+    isrc: null
+
+credits: {}
+
+description:
+  short: null
+  long: null
+
+promotion:
+  priority_pitch:
+    status: draft # draft / ready / submitted / not_planned
+    selected_track: null
+    release_summary: null
+    spotify_artist: null
+    marketing_elements: []
+    past_awards_milestones: null
+    upcoming_tour_dates: null
+    social:
+      facebook: null
+      instagram: null
+      x: null
+      tiktok: null
+    attachments:
+      image_url: null
+      epk_url: null
+
+assets:
+  github_asset_dir: null
+  drive_folder_url: null
+  cover_drive_folder_url: null
+  visuals_drive_folder_url: null
+  other_assets_drive_folder_url: null
+
+website:
+  publish: false
+  publish_at: null
+  featured: false
+
+notes_public: >-
+  シングルとしてリリース予定。歌詞の正本はミュージックビデオ採用版。
