@@ -150,6 +150,32 @@ class PrivateCandidates:
             })
 
 
+def registered_public_lyrics(release_path, number, single_track, spec):
+    """Read only explicitly approved, release-local lyrics, independent of ISRC."""
+    if spec is None:
+        return None
+    if (not isinstance(spec, dict) or not {'text_path', 'sha256'} <= spec.keys()
+            or spec.keys() - {'text_path', 'sha256', 'version'}):
+        raise ValueError('Invalid public_lyrics registration')
+    filenames = {f'{release_path.stem}.track-{number}.lyrics.txt'}
+    if single_track:
+        filenames.add(f'{release_path.stem}.lyrics.txt')
+    expected_paths = {f'releases/{name}' for name in filenames}
+    if not isinstance(spec['text_path'], str) or spec['text_path'] not in expected_paths:
+        raise ValueError('Public lyric path must refer to this release and track')
+    version = spec.get('version')
+    if version not in (None, 'mv'):
+        raise ValueError('Unrecognized public lyric version')
+    path = release_path.parent / Path(spec['text_path']).name
+    if path.is_symlink():
+        raise ValueError('Public lyric source cannot be a symlink')
+    body = path.read_bytes()
+    if not body.strip() or HASH(body) != spec['sha256']:
+        raise ValueError('Public lyric checksum mismatch or empty body')
+    return {'id': 'adopted', 'label': '歌詞（MV版）' if version == 'mv' else '採用済み',
+            'body': body.decode('utf-8'), 'sha256': spec['sha256']}
+
+
 class Catalog:
     def __init__(self, root: Path, private: PrivateCandidates):
         self.root = root
@@ -212,27 +238,18 @@ class Catalog:
                 indexed = {}
                 if lyrics.get('index_path'):
                     indexed = {t['isrc']: t for t in self.yaml(lyrics['index_path'])['tracks']}
-                prerelease_mv = None
-                mv_hash = lyrics.get('prerelease_mv_sha256')
-                if mv_hash is not None and data.get('status') in {'planned', 'upcoming'}:
-                    if (has_lyrics is not True or data.get('release_type') != 'single'
-                            or len(data.get('tracks', [])) != 1):
-                        raise ValueError('Approved pre-release MV lyrics require a one-track single with lyrics')
-                    source = path.with_suffix('.lyrics.txt')
-                    if source.is_symlink():
-                        raise ValueError('Pre-release MV lyric source cannot be a symlink')
-                    body = source.read_bytes()
-                    if not body.strip() or HASH(body) != mv_hash:
-                        raise ValueError('Pre-release MV lyric checksum mismatch or empty body')
-                    prerelease_mv = {'id': 'adopted', 'label': '歌詞（MV版）',
-                                     'body': body.decode('utf-8'), 'sha256': mv_hash}
                 tracks = []
-                for number, track in enumerate(data.get('tracks', []), 1):
+                track_entries = data.get('tracks', [])
+                for number, track in enumerate(track_entries, 1):
                     isrc = track.get('isrc')
                     key = f"{data['id']}:{isrc or number}"
                     saved = indexed.get(isrc, {})
                     status = 'no_lyrics' if has_lyrics is False else saved.get('status') or 'not_collected'
-                    if prerelease_mv is not None:
+                    spec = track.get('public_lyrics')
+                    if spec is not None and (has_lyrics is False or confirmed_instrumental(track.get('instrumental'))):
+                        raise ValueError('Public lyric registration conflicts with instrumental status')
+                    registered = registered_public_lyrics(path, number, len(track_entries) == 1, spec)
+                    if registered is not None:
                         status = 'adopted'
                     public = {'key': key, 'number': number, 'title': track['title'], 'isrc': isrc,
                               'status': status, 'candidate_count': len(self.private.versions.get(key, [])),
@@ -249,7 +266,7 @@ class Catalog:
                         if HASH(body) != saved['sha256']:
                             raise ValueError('Public lyric checksum mismatch')
                         adopted = {'id': 'adopted', 'label': '採用済み', 'body': body.decode('utf-8'), 'sha256': HASH(body)}
-                    self.track_details[key] = {**public, 'adopted': adopted or prerelease_mv}
+                    self.track_details[key] = {**public, 'adopted': adopted or registered}
                 cover = self.image((data.get('cover') or {}).get('github_path'), 'registered', '登録ジャケット', 'ジャケット')
                 releases.append({'id': data['id'], 'title': data['title'], 'artist_id': data['artist_id'],
                                  'release_date': str(data.get('release_date') or ''), 'type': data.get('release_type'),

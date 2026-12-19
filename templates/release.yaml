@@ -47,6 +47,10 @@ tracks: []
 # tracks:
 #   - title: Example Track
 #     isrc: null
+#     public_lyrics: # 採用済み・公開用のみ。ISRCなしでサイトに反映。
+#       text_path: releases/<release-id>.track-1.lyrics.txt
+#       sha256: <採用済み本文のSHA256>
+#       version: mv # MV版のみ。通常は省略。
 #     instrumental: null # 本人確認時のみ {basis: owner_confirmation, confirmed_on: "YYYY-MM-DD"}。継承しない。
 #     duration_seconds: null # DSP表示秒。根拠・表示差はnotes_publicへ。
 #     credits:

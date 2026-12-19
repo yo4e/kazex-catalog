@@ -123,34 +123,62 @@ class PublicViewerTests(unittest.TestCase):
         self.assertEqual(data['releases'][0]['tracks'][0]['title'], '確認曲')
         self.assertNotIn('website', data['releases'][0])
 
-    def test_approved_mv_lyrics_are_exported_without_isrc_and_not_as_released_lyrics(self):
+    def test_public_lyrics_work_per_track_without_isrc_and_survive_release(self):
         release = yaml.safe_load((self.root / 'releases/example.yaml').read_text())
-        body = '公開を許可したMV版\n\n歌詞の続き\n'.encode()
-        (self.root / 'releases/example.lyrics.txt').write_bytes(body)
-        release.update({'status': 'planned', 'release_type': 'single',
-                        'lyrics': {'has_lyrics': True},
-                        'tracks': [{'title': '確認曲', 'isrc': None}]})
+        mv = 'MV版の本文\n\n次の段落\n'.encode()
+        normal = '2曲目の本文\n'.encode()
+        for n, body in enumerate((mv, normal), 1):
+            (self.root / f'releases/example.track-{n}.lyrics.txt').write_bytes(body)
+        (self.root / 'releases/example.track-3.lyrics.txt').write_text('NOT_REGISTERED')
+        release.update({'status': 'planned', 'release_type': 'album', 'lyrics': {'has_lyrics': True},
+                        'tracks': [{'title': f'曲{n}', 'isrc': None} for n in (1, 2, 3)]})
+        for n, body in enumerate((mv, normal), 1):
+            release['tracks'][n-1]['public_lyrics'] = {'text_path': f'releases/example.track-{n}.lyrics.txt',
+                                                      'sha256': hashlib.sha256(body).hexdigest()}
+        release['tracks'][0]['public_lyrics']['version'] = 'mv'
+        for state, isrc in [('planned', None), ('released', None), ('released', 'AA1234567890')]:
+            release.update({'status': state})
+            release['tracks'][0]['isrc'] = isrc
+            self.fixture.write('releases/example.yaml', release)
+            export(self.root, self.destination)
+            raw = (self.destination / 'data/tracks.json').read_text()
+            tracks = json.loads(raw)
+            first = tracks[f"example:{isrc or 1}"]
+            self.assertEqual(first['isrc'], isrc)
+            self.assertEqual(first['adopted']['body'], mv.decode())
+            self.assertEqual(first['adopted']['label'], '歌詞（MV版）')
+            self.assertEqual(tracks['example:2']['adopted']['body'], normal.decode())
+            self.assertIsNone(tracks['example:3']['adopted'])
+            self.assertNotIn('NOT_REGISTERED', raw)
+            self.assertNotIn('text_path', raw)
+            shutil.rmtree(self.destination)
+        registered = release['tracks'][0]['public_lyrics']
+        original_path = registered['text_path']
+        registered['text_path'] = 'releases/example.track-2.lyrics.txt'
         self.fixture.write('releases/example.yaml', release)
-        export(self.root, self.destination)
-        output = self.destination / 'data/tracks.json'
-        self.assertIsNone(json.loads(output.read_text())['example:1']['adopted'])
-        shutil.rmtree(self.destination)
-        release['lyrics']['prerelease_mv_sha256'] = hashlib.sha256(body).hexdigest()
+        with self.assertRaisesRegex(ValueError, 'refer to this release and track'):
+            export(self.root, self.destination)
+        registered['text_path'] = original_path
         self.fixture.write('releases/example.yaml', release)
-        export(self.root, self.destination)
-        track = json.loads(output.read_text())['example:1']
-        self.assertIsNone(track['isrc'])
-        self.assertEqual(track['adopted']['body'], body.decode())
-        self.assertEqual(track['adopted']['label'], '歌詞（MV版）')
-        self.assertEqual(track['candidate_count'], 0)
-        shutil.rmtree(self.destination)
-        (self.root / 'releases/example.lyrics.txt').write_text('unapproved')
+        (self.root / original_path).write_text('unapproved')
         with self.assertRaisesRegex(ValueError, 'checksum mismatch'):
             export(self.root, self.destination)
-        release['status'] = 'released'
+
+    def test_approved_index_lyrics_take_precedence_over_registered_mv_lyrics(self):
+        release = yaml.safe_load((self.root / 'releases/example.yaml').read_text())
+        mv = b'Previously approved MV lyrics'
+        (self.root / 'releases/example.lyrics.txt').write_bytes(mv)
+        release['tracks'][0]['public_lyrics'] = {'text_path': 'releases/example.lyrics.txt', 'version': 'mv',
+                                                  'sha256': hashlib.sha256(mv).hexdigest()}
         self.fixture.write('releases/example.yaml', release)
+        indexed = b'Approved distribution lyrics'
+        (self.root / 'lyrics/example/adopted.txt').write_bytes(indexed)
+        self.fixture.write('lyrics/example/index.yaml', {'tracks': [{'isrc': 'AA1234567890',
+            'status': 'adopted', 'text_path': 'lyrics/example/adopted.txt',
+            'sha256': hashlib.sha256(indexed).hexdigest()}]})
         export(self.root, self.destination)
-        self.assertIsNone(json.loads(output.read_text())['example:1']['adopted'])
+        track = json.loads((self.destination / 'data/tracks.json').read_text())[self.fixture.key]
+        self.assertEqual(track['adopted']['body'], indexed.decode())
 
     def test_upcoming_without_tracks_remains_in_catalog(self):
         release = yaml.safe_load((self.root / 'releases/example.yaml').read_text())
