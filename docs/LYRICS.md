@@ -6,7 +6,8 @@
 ## 参照方法
 
 - 人間向け入口: [歌詞索引](../lyrics/README.md)。アーティスト→作品→曲順。
-- 機械向け入口: release YAML の `lyrics.index_path`。
+- カタログ用の入口: release YAML の `tracks[].public_lyrics`。ISRCの有無やリリース状態は問わない。
+- 既存の配信版索引: release YAML の `lyrics.index_path`。
 - 作品索引: `lyrics/<release-id>/index.yaml`。`tracks[].isrc` を同じreleaseの曲に対応させる。
 - 採用本文: `lyrics/<release-id>/<lowercase-isrc>.txt`。`text_path` はリポジトリルート相対。
 - 集計: `lyrics/collection.yaml`。公開対象は `adopted_lyrics_only`。
@@ -23,12 +24,25 @@
 2026-10-27の本人指定により、MRI・The Aerial Gravities・Satori Chandraは基本歌詞なし。MRIの15曲は未取得の収集対象から外した。
 `collection.yaml` の件数は索引が存在する曲のみを集計する。歌詞なし作品全体の曲数とは異なる。
 
-## リリース前のMV版
+## 公開カタログへの反映
 
-本人がカタログ掲載を許可した1曲入りシングルは、`planned` / `upcoming` のまま、ISRC未発行でもMV版を掲載できる。
-`releases/<release-id>.lyrics.txt` を正本とし、作品YAMLの `lyrics.prerelease_mv_sha256` に許可済み本文のSHA256を記録する。
-この指定がない候補は掲載しない。本文変更時は公開範囲を再確認する。
-配信版として採用済みの索引があれば優先する。`released` に切り替える際はISRC付きの索引を整備するまでMV版を配信版として掲載しない。
+採用済みで公開してよい歌詞は、公開リポジトリに登録して検証が通り、`main` に入ったら、GitHub Pagesへ自動反映する。
+ISRC発行・配信開始・索引への移行は待たない。シングル、EP、アルバムのどれでも曲単位で登録でき、リリース状態が変わっても掲載を継続する。
+
+```yaml
+tracks:
+  - title: 曲名
+    isrc: null
+    public_lyrics:
+      text_path: releases/<release-id>.track-1.lyrics.txt
+      sha256: <採用済みのUTF-8本文のSHA256>
+      version: mv # MV版の場合のみ。通常の歌詞は省略する。
+```
+
+`track-1` 部分は1始まりの曲順。1曲だけの作品では `releases/<release-id>.lyrics.txt` も使える。
+採用した本文ファイルを正本とし、YAMLには参照だけを書く。本文変更時は再確認してSHA256を更新する。
+採用済みの配信版索引に同じ曲の本文があれば、サイトでは配信版を優先する。
+ISRCが発行されても二重登録は不要。単に置いたテキスト、未採用候補、非公開素材は掲載しない。
 
 ## インスト確認
 

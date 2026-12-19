@@ -22,7 +22,6 @@ lyrics:
   has_lyrics: true
   language: Japanese
   index_path: null
-  prerelease_mv_sha256: 8a3017284dcb0fa4e7d23a3a87e88c5190523b1b3257a082f7bba67a2c2ee955
 
 cover:
   github_path: null
@@ -43,6 +42,10 @@ generation:
 tracks:
   - title: なみなみならぬ
     isrc: null
+    public_lyrics:
+      text_path: releases/naminami-naranu.lyrics.txt
+      version: mv
+      sha256: 8a3017284dcb0fa4e7d23a3a87e88c5190523b1b3257a082f7bba67a2c2ee955
 
 credits: {}
 
