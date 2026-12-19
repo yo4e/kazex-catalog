@@ -123,6 +123,35 @@ class PublicViewerTests(unittest.TestCase):
         self.assertEqual(data['releases'][0]['tracks'][0]['title'], '確認曲')
         self.assertNotIn('website', data['releases'][0])
 
+    def test_approved_mv_lyrics_are_exported_without_isrc_and_not_as_released_lyrics(self):
+        release = yaml.safe_load((self.root / 'releases/example.yaml').read_text())
+        body = '公開を許可したMV版\n\n歌詞の続き\n'.encode()
+        (self.root / 'releases/example.lyrics.txt').write_bytes(body)
+        release.update({'status': 'planned', 'release_type': 'single',
+                        'lyrics': {'has_lyrics': True},
+                        'tracks': [{'title': '確認曲', 'isrc': None}]})
+        self.fixture.write('releases/example.yaml', release)
+        export(self.root, self.destination)
+        output = self.destination / 'data/tracks.json'
+        self.assertIsNone(json.loads(output.read_text())['example:1']['adopted'])
+        shutil.rmtree(self.destination)
+        release['lyrics']['prerelease_mv_sha256'] = hashlib.sha256(body).hexdigest()
+        self.fixture.write('releases/example.yaml', release)
+        export(self.root, self.destination)
+        track = json.loads(output.read_text())['example:1']
+        self.assertIsNone(track['isrc'])
+        self.assertEqual(track['adopted']['body'], body.decode())
+        self.assertEqual(track['adopted']['label'], '歌詞（MV版）')
+        self.assertEqual(track['candidate_count'], 0)
+        shutil.rmtree(self.destination)
+        (self.root / 'releases/example.lyrics.txt').write_text('unapproved')
+        with self.assertRaisesRegex(ValueError, 'checksum mismatch'):
+            export(self.root, self.destination)
+        release['status'] = 'released'
+        self.fixture.write('releases/example.yaml', release)
+        export(self.root, self.destination)
+        self.assertIsNone(json.loads(output.read_text())['example:1']['adopted'])
+
     def test_upcoming_without_tracks_remains_in_catalog(self):
         release = yaml.safe_load((self.root / 'releases/example.yaml').read_text())
         release.update({'status': 'upcoming', 'release_date': '2027-01-02', 'tracks': []})

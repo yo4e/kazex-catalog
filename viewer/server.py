@@ -212,12 +212,28 @@ class Catalog:
                 indexed = {}
                 if lyrics.get('index_path'):
                     indexed = {t['isrc']: t for t in self.yaml(lyrics['index_path'])['tracks']}
+                prerelease_mv = None
+                mv_hash = lyrics.get('prerelease_mv_sha256')
+                if mv_hash is not None and data.get('status') in {'planned', 'upcoming'}:
+                    if (has_lyrics is not True or data.get('release_type') != 'single'
+                            or len(data.get('tracks', [])) != 1):
+                        raise ValueError('Approved pre-release MV lyrics require a one-track single with lyrics')
+                    source = path.with_suffix('.lyrics.txt')
+                    if source.is_symlink():
+                        raise ValueError('Pre-release MV lyric source cannot be a symlink')
+                    body = source.read_bytes()
+                    if not body.strip() or HASH(body) != mv_hash:
+                        raise ValueError('Pre-release MV lyric checksum mismatch or empty body')
+                    prerelease_mv = {'id': 'adopted', 'label': '歌詞（MV版）',
+                                     'body': body.decode('utf-8'), 'sha256': mv_hash}
                 tracks = []
                 for number, track in enumerate(data.get('tracks', []), 1):
                     isrc = track.get('isrc')
                     key = f"{data['id']}:{isrc or number}"
                     saved = indexed.get(isrc, {})
                     status = 'no_lyrics' if has_lyrics is False else saved.get('status') or 'not_collected'
+                    if prerelease_mv is not None:
+                        status = 'adopted'
                     public = {'key': key, 'number': number, 'title': track['title'], 'isrc': isrc,
                               'status': status, 'candidate_count': len(self.private.versions.get(key, [])),
                               'instrumental': confirmed_instrumental(track.get('instrumental')),
@@ -228,12 +244,12 @@ class Catalog:
                               'spotify_id': spotify_track_id((track.get('links') or {}).get('spotify'))}
                     tracks.append(public)
                     adopted = None
-                    if status == 'adopted':
+                    if saved.get('status') == 'adopted' and status == 'adopted':
                         body = contained(self.root, saved['text_path']).read_bytes()
                         if HASH(body) != saved['sha256']:
                             raise ValueError('Public lyric checksum mismatch')
                         adopted = {'id': 'adopted', 'label': '採用済み', 'body': body.decode('utf-8'), 'sha256': HASH(body)}
-                    self.track_details[key] = {**public, 'adopted': adopted}
+                    self.track_details[key] = {**public, 'adopted': adopted or prerelease_mv}
                 cover = self.image((data.get('cover') or {}).get('github_path'), 'registered', '登録ジャケット', 'ジャケット')
                 releases.append({'id': data['id'], 'title': data['title'], 'artist_id': data['artist_id'],
                                  'release_date': str(data.get('release_date') or ''), 'type': data.get('release_type'),

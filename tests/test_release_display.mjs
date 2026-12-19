@@ -4,14 +4,14 @@ import vm from 'node:vm';
 import {test} from 'node:test';
 
 const source=fs.readFileSync(new URL('../viewer/web/app.js',import.meta.url),'utf8').split("window.addEventListener('hashchange',render);")[0];
-function viewer(releases) {
+function viewer(releases, tracks={}) {
   const app={innerHTML:''}, search={value:''},reading={innerHTML:'',replaceChildren(){this.innerHTML='';}};
   const storage=new Map();
-  const context=vm.createContext({document:{documentElement:{dataset:{mode:'public'}},querySelector:s=>s==='#app'?app:s==='#search'?search:s==='#reading'?reading:null,querySelectorAll:()=>[]},location:{hash:'#/',origin:'https://example.com'},URL,URLSearchParams,sessionStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},fetch:async()=>({ok:true,json:async()=>({})})});
+  const context=vm.createContext({document:{documentElement:{dataset:{mode:'public'}},querySelector:s=>s==='#app'?app:s==='#search'?search:s==='#reading'?reading:null,querySelectorAll:()=>[]},location:{hash:'#/',origin:'https://example.com'},URL,URLSearchParams,sessionStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},fetch:async()=>({ok:true,json:async()=>tracks})});
   vm.runInContext(source,context);
   context.fixture={artists:[{id:'artist',name:'Artist',images:[]}],releases,brand:{}};
   vm.runInContext('catalog=fixture',context);
-  return {context,app,run:code=>vm.runInContext(code,context)};
+  return {context,app,reading,run:code=>vm.runInContext(code,context)};
 }
 const release=(id,state,date='',tracks=[{number:1,key:`${id}:1`,title:'Track',status:'no_lyrics',candidate_count:0}])=>({id,title:id,artist_id:'artist',release_status:state,release_date:date,tracks,metadata:{},links:[]});
 
@@ -97,4 +97,15 @@ test('pitch is between work information and gallery and survives repeated naviga
     assert.doesNotMatch(v.app.innerHTML,/ピッチを読む|Approved pitch body/);
     assert.match(v.app.innerHTML,/画像を確認/);
   }
+});
+
+test('pre-release detail renders approved MV lyrics with no fabricated ISRC',async()=>{
+  const song=release('mv','planned');
+  song.tracks[0].status='adopted';
+  const v=viewer([song],{'mv:1':{adopted:{id:'adopted',label:'歌詞（MV版）',body:'一行目 <\n\n二行目'}}});
+  await v.run('detailView("mv",new URLSearchParams("track=1"),0)');
+  assert.match(v.app.innerHTML,/リリース前/);
+  assert.match(v.app.innerHTML,/ISRC: 未登録/);
+  assert.match(v.reading.innerHTML,/歌詞（MV版）/);
+  assert.match(v.reading.innerHTML,/一行目 &lt;\n\n二行目/);
 });
