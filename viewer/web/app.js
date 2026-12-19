@@ -117,7 +117,7 @@ async function detailView(rid,params,myToken) {
     const [publicTrack,privateTrack]=await Promise.all([fetchJSON('/api/track?'+new URLSearchParams({key:track.key})),fetchJSON('/api/candidates?'+new URLSearchParams({key:track.key}))]);
     if(myToken!==token)return;
     const versions=[];
-    if(publicTrack.adopted)versions.push({...publicTrack.adopted,displayLabel:'歌詞',isAdopted:true,reference:track.key+':adopted'});
+    if(publicTrack.adopted)versions.push({...publicTrack.adopted,displayLabel:publicTrack.adopted.label==='歌詞（MV版）'?'歌詞（MV版）':'歌詞',isAdopted:true,reference:track.key+':adopted'});
     for(const v of privateTrack.versions)versions.push({...v,displayLabel:`${v.label} · ${v.kinds.map(k=>k==='nas'?'保存原稿':'Suno').join(' / ')} · ${v.id.slice(0,6)}`,isAdopted:false});
     detail={r,a,track,versions};
     renderReading(params,privateTrack.available);

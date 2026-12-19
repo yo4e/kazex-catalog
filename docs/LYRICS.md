@@ -23,6 +23,13 @@
 2026-10-27の本人指定により、MRI・The Aerial Gravities・Satori Chandraは基本歌詞なし。MRIの15曲は未取得の収集対象から外した。
 `collection.yaml` の件数は索引が存在する曲のみを集計する。歌詞なし作品全体の曲数とは異なる。
 
+## リリース前のMV版
+
+本人がカタログ掲載を許可した1曲入りシングルは、`planned` / `upcoming` のまま、ISRC未発行でもMV版を掲載できる。
+`releases/<release-id>.lyrics.txt` を正本とし、作品YAMLの `lyrics.prerelease_mv_sha256` に許可済み本文のSHA256を記録する。
+この指定がない候補は掲載しない。本文変更時は公開範囲を再確認する。
+配信版として採用済みの索引があれば優先する。`released` に切り替える際はISRC付きの索引を整備するまでMV版を配信版として掲載しない。
+
 ## インスト確認
 
 曲単位の `releases/*.yaml` の `tracks[].instrumental` に、本人確認の根拠と日付を記録する。未確認は省略またはnullとし、アーティストや作品から継承しない。
