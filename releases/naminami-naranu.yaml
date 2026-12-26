@@ -5,7 +5,9 @@ release_type: single
 release_date: null
 status: planned
 
-genres: []
+genres:
+  - Pop
+  - J-Pop
 
 label: カゼックスレコード
 
@@ -36,7 +38,7 @@ links:
   amazon_music: null
 
 generation:
-  provider: null
+  provider: Suno
   source_playlist_url: null
 
 tracks:
@@ -50,17 +52,28 @@ tracks:
 credits: {}
 
 description:
-  short: null
-  long: null
+  short: >-
+    ふつうに生きることは、なみなみならぬこと。言葉遊びと淡々とした歌声が交差する、インディーファンク寄りのJ-Pop。
+  long: >-
+    「なみなみならぬ」は、何気ない日常を送ること、愛されること、自由であることの難しさを、軽やかな言葉遊びで描くシングル。
+    インディーファンクの弾むリズムと抑えた女性ボーカル、辞書を引くような語りが、平凡さを願う気持ちと矛盾する欲望をユーモラスに浮かび上がらせる。
+    人間とAIの対話から生まれた楽曲で、ミュージックビデオでは色彩豊かなモーショングラフィックスで言葉のリズムを表現する。
 
 promotion:
   priority_pitch:
     status: draft # draft / ready / submitted / not_planned
-    selected_track: null
-    release_summary: null
-    spotify_artist: null
-    marketing_elements: []
-    past_awards_milestones: null
+    selected_track: なみなみならぬ
+    release_summary: >-
+      How extraordinary is it to live an ordinary life? “Naminami Naranu” is a Japanese art-pop single with a springy indie-funk groove, understated female vocals and a dictionary-like spoken interlude. Playful wordplay meets the conflicting desires for love, freedom and recognition. Born from human–AI dialogue, the song turns everyday contradictions into an unexpectedly danceable reflection on being human.
+    release_summary_ja: >-
+      ふつうに生きることは、どれほどなみなみならぬことなのか。
+      弾むインディーファンクのリズム、淡々とした女性ボーカル、辞書を引くような語りが響く日本語アートポップ。
+      愛されたい、自由でありたい、認められたいという矛盾を言葉遊びに乗せ、人間とAIの対話から生まれた問いを踊れる一曲にした。
+    spotify_artist: "https://open.spotify.com/artist/1z831fr1m23UeMdi6cT1mY"
+    marketing_elements:
+      - visual content strategy
+    past_awards_milestones: >-
+      The artist released the Japanese pop album “ぐらまらす” on September 1, 2025, followed by the single “パンダ兄弟” on October 20, 2025, through KAZEX Records. Both releases are available on Spotify and Apple Music.
     upcoming_tour_dates: null
     social:
       facebook: null
