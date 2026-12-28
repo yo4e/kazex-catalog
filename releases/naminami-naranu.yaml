@@ -44,6 +44,13 @@ generation:
 tracks:
   - title: なみなみならぬ
     isrc: null
+    credits:
+      lyricists:
+        - ぐらまらすふぁん
+      composers:
+        - ぐらまらすふぁん
+      vocalists:
+        - ぐらまらすふぁん
     public_lyrics:
       text_path: releases/naminami-naranu.lyrics.txt
       version: mv
@@ -64,11 +71,11 @@ promotion:
     status: draft # draft / ready / submitted / not_planned
     selected_track: なみなみならぬ
     release_summary: >-
-      How extraordinary is it to live an ordinary life? “Naminami Naranu” is a Japanese art-pop single with a springy indie-funk groove, understated female vocals and a dictionary-like spoken interlude. Playful wordplay meets the conflicting desires for love, freedom and recognition. Born from human–AI dialogue, the song turns everyday contradictions into an unexpectedly danceable reflection on being human.
+      How extraordinary is it to live an ordinary life? “Naminami Naranu” is a Japanese art-pop single with a springy indie-funk groove, understated female vocals and a dictionary-like spoken interlude. Playful wordplay meets the conflicting desires for love, freedom and recognition. Born from human–AI dialogue, the song turns everyday contradictions and a sense of awe at the extraordinary multitude of lives in this world into an unexpectedly danceable reflection on being human.
     release_summary_ja: >-
       ふつうに生きることは、どれほどなみなみならぬことなのか。
       弾むインディーファンクのリズム、淡々とした女性ボーカル、辞書を引くような語りが響く日本語アートポップ。
-      愛されたい、自由でありたい、認められたいという矛盾を言葉遊びに乗せ、人間とAIの対話から生まれた問いを踊れる一曲にした。
+      愛されたい、自由でありたい、認められたいという矛盾を言葉遊びに乗せる。人間とAIの対話から生まれたこの曲は、この世界に息づくなみなみならぬ数のいのちへの畏怖を、軽やかに踊れる音楽に込めた。
     spotify_artist: "https://open.spotify.com/artist/1z831fr1m23UeMdi6cT1mY"
     marketing_elements:
       - visual content strategy
