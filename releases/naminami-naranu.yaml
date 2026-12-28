@@ -26,7 +26,7 @@ lyrics:
   index_path: null
 
 cover:
-  github_path: null
+  github_path: assets/releases/naminami-naranu/cover/naminami-naranu-cover-web.jpg
   web_url: null
   drive_url: null
 
@@ -85,7 +85,7 @@ promotion:
       epk_url: null
 
 assets:
-  github_asset_dir: null
+  github_asset_dir: assets/releases/naminami-naranu/
   drive_folder_url: null
   cover_drive_folder_url: null
   visuals_drive_folder_url: null
@@ -96,4 +96,4 @@ website:
   publish_at: null
   featured: false
 
-notes_public: シングルとしてリリース予定。公開歌詞はミュージックビデオ版。
+notes_public: シングルとしてリリース予定。公開歌詞はミュージックビデオ版。2026-12-28、MVのエンドカードを正方形に再構成し、建物を修正したジャケット案02を本人が正式採用。
