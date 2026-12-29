@@ -13,7 +13,7 @@ genres:
   - Mallsoft
 
 platforms:
-  spotify_artist_url: null
+  spotify_artist_url: "https://open.spotify.com/artist/7wGQTsSKf8oLPQzxZOCykY"
   apple_music_artist_url: null
   youtube_artist_url: null
 
@@ -70,3 +70,4 @@ notes_public: |
   採用・出典・画像ハッシュの記録はassets/artists/thamall-shinagawa/artist-photos/README.mdを参照。
   2026-11-04に本人作成のロゴ原本と、取っ手が長く垂れたレジ袋入りアー写の保管を依頼。袋なし版と代表画像指定を維持し、袋入り版は追加候補として保存。
   ロゴ原本の保存先・出典・ハッシュはassets/artists/thamall-shinagawa/logos/README.mdを参照。正式ロゴの参照指定は未変更。
+  2026-12-29、Spotify公式メタデータでアルバム『平日』とThaMall品川のアーティストページを照合し、Spotify Artist URLを確認。
