@@ -43,49 +43,65 @@ generation:
 tracks:
   - title: "Field Day"
     isrc: null
-    duration_seconds: null
+    duration_seconds: 139
+    creative_prompt: &field_day_prompt >-
+      Japanese experimental electronica, ambient dream pop, 86 BPM, lo-fi swing groove, prepared piano stabs, glockenspiel motifs, brushed snare snaps, muted kick pulse, sidechained drones, granular field recordings, cracked speaker playback, tape saturation, plate reverb, 2025s drum machine, cassette haze, bittersweet nostalgia, dry irony, drained euphoria
   - title: "90% Cotton"
     isrc: null
-    duration_seconds: null
+    duration_seconds: 131
+    creative_prompt: *field_day_prompt
   - title: "Both Sides"
     isrc: null
-    duration_seconds: null
+    duration_seconds: 64
+    creative_prompt: *field_day_prompt
   - title: "Not to Scale"
     isrc: null
-    duration_seconds: null
+    duration_seconds: 125
+    creative_prompt: *field_day_prompt
   - title: "long sleeve"
     isrc: null
-    duration_seconds: null
+    duration_seconds: 133
+    creative_prompt: *field_day_prompt
   - title: "Good Reception"
     isrc: null
-    duration_seconds: null
+    duration_seconds: 96
+    creative_prompt: *field_day_prompt
   - title: "Same as Last Year"
     isrc: null
-    duration_seconds: null
+    duration_seconds: 137
+    creative_prompt: *field_day_prompt
   - title: "2L"
     isrc: null
-    duration_seconds: null
+    duration_seconds: 136
+    creative_prompt: *field_day_prompt
   - title: "As Seen on TV"
     isrc: null
-    duration_seconds: null
+    duration_seconds: 93
+    creative_prompt: *field_day_prompt
   - title: "One of Those Songs"
     isrc: null
-    duration_seconds: null
+    duration_seconds: 68
+    creative_prompt: *field_day_prompt
   - title: "For All Ages"
     isrc: null
-    duration_seconds: null
+    duration_seconds: 83
+    creative_prompt: *field_day_prompt
   - title: "Normal Volume"
     isrc: null
-    duration_seconds: null
+    duration_seconds: 124
+    creative_prompt: *field_day_prompt
   - title: "Living Things"
     isrc: null
-    duration_seconds: null
+    duration_seconds: 95
+    creative_prompt: *field_day_prompt
   - title: "For the Time Being"
     isrc: null
-    duration_seconds: null
+    duration_seconds: 95
+    creative_prompt: *field_day_prompt
   - title: "Nothing to Report"
     isrc: null
-    duration_seconds: null
+    duration_seconds: 148
+    creative_prompt: *field_day_prompt
 
 credits: {}
 
@@ -102,8 +118,11 @@ promotion:
   priority_pitch:
     status: draft
     selected_track: null
-    release_summary: null
-    spotify_artist: null
+    release_summary: >-
+      Field Day, the second album by ThaMall品川, draws on the distant sound of slightly dated J-pop from a cracked loudspeaker at a school sports day. Prepared piano, glockenspiel, brushed percussion, granular ambience and cassette haze evoke the space between the bustle of the crowd and a listener resting quietly in the shade.
+    release_summary_ja: >-
+      運動会の木陰にいるとき、割れたスピーカーから少し流行遅れのJ-POPが遠く聞こえる。ThaMall品川のセカンドアルバム『Field Day』は、賑やかな音と静かな聴き手の距離を、テープの霞とグロッケンシュピール、ピアノ、ブラシドラムの響きで描くmallsoft作品。
+    spotify_artist: "https://open.spotify.com/artist/7wGQTsSKf8oLPQzxZOCykY"
     marketing_elements: []
     past_awards_milestones: null
     upcoming_tour_dates: null
@@ -134,4 +153,7 @@ notes_public: |
   Japanese experimental electronica, ambient dream pop, 86 BPM, lo-fi swing groove, prepared piano stabs, glockenspiel motifs, brushed snare snaps, muted kick pulse, sidechained drones, granular field recordings, cracked speaker playback, tape saturation, plate reverb, 2025s drum machine, cassette haze, bittersweet nostalgia, dry irony, drained euphoria
   2026-11-30に本人がアルバム名「Field Day」と全15曲の曲名・曲順を承認。
   曲名は情景を直接説明するのではなく、日常の表示や言葉の断片を採取する方向で決定。
-  作品説明は制作会話に基づく要約。個別音源と曲名の対応、曲別プロンプト、尺、歌詞・インスト設定、配信情報、ジャケット、クレジットは未確認。
+  作品説明は制作会話に基づく要約。
+  2026-12-29、本人指定の制作プレイリスト全15曲を曲名で照合。曲順は11月30日の本人承認済みカタログ順を維持した（制作プレイリストの並びとは異なる）。
+  duration_secondsは制作サービスの表示尺を四捨五入した参考値。配信版の最終マスターの尺は未確認。creative_promptは公開Styles欄の表示を保存したもので、非公開の生成設定を確認したものではない。
+  歌詞・インスト設定、配信日・配信ID、ジャケット、クレジットは未確定。Priority Pitchは草案で代表曲と施策は未選定。制作元URLおよび音源ファイルは私的保管とする。
