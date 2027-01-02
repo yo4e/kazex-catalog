@@ -2,7 +2,7 @@ id: naminami-naranu
 title: なみなみならぬ
 artist_id: gramarasfan
 release_type: single
-release_date: null
+release_date: 2027-01-12
 status: planned
 
 genres:
@@ -12,13 +12,13 @@ genres:
 label: カゼックスレコード
 
 identifiers:
-  upc_ean: null
-  catalog_number: null
+  upc_ean: "0680716152592"
+  catalog_number: "TOOLOST31798460087630556"
   amazon_asin: null
 
 copyright:
-  c_line: null
-  p_line: null
+  c_line: "ぐらまらすふぁん © 2027"
+  p_line: "カゼックスレコード ℗ 2027"
 
 lyrics:
   has_lyrics: true
@@ -34,7 +34,7 @@ links:
   spotify: null
   apple_music: null
   youtube: null
-  smartlink: null
+  smartlink: "https://too.fm/naminaminaranu"
   amazon_music: null
 
 generation:
@@ -43,7 +43,7 @@ generation:
 
 tracks:
   - title: なみなみならぬ
-    isrc: null
+    isrc: "QTAZY2727784"
     credits:
       lyricists:
         - ぐらまらすふぁん
