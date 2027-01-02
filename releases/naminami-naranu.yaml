@@ -68,7 +68,7 @@ description:
 
 promotion:
   priority_pitch:
-    status: draft # draft / ready / submitted / not_planned
+    status: submitted # draft / ready / submitted / not_planned
     selected_track: なみなみならぬ
     release_summary: >-
       How extraordinary is it to live an ordinary life? “Naminami Naranu” is a Japanese art-pop single with a springy indie-funk groove, understated female vocals and a dictionary-like spoken interlude. Playful wordplay meets the conflicting desires for love, freedom and recognition. Born from human–AI dialogue, the song turns everyday contradictions and a sense of awe at the extraordinary multitude of lives in this world into an unexpectedly danceable reflection on being human.
