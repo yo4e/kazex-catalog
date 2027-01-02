@@ -84,6 +84,8 @@ https://help.toolost.com/hc/en-us/articles/360054367112-What-Is-Priority-Pitch
 
 未来の予定を「Milestone」として書かない。
 
+新規Pitch作成時は、対象アーティストの `artists/<artist-id>.yaml` の `milestones` を必ず確認し、関連する実績を500文字以内の英語原稿に反映する。本人が審査員として参加した文学賞等は受賞歴と区別して記述する。送信済みPitchを再提出する必要はない。
+
 受賞歴がなければ、受賞歴があるように見せず、既存リリースなど事実だけで構成する。
 
 ## 任意項目

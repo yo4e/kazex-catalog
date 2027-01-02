@@ -18,7 +18,9 @@ social:
   facebook: null
   tiktok: null
   bluesky: "https://bsky.app/profile/templextsukino.bsky.social"
-milestones: []
+milestones:
+  - >
+    2026: Served as a judge for the inaugural Audio Literature Award (第1回オーディオ文学賞審査員).
 assets:
   github_asset_dir: assets/artists/templex-tsukino/
   drive_folder_url: null
